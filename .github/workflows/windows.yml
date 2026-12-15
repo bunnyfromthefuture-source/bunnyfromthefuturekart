@@ -69,6 +69,10 @@ jobs:
         working-directory: build
         run: |
           cmake --build . --config Release
+      - name: Bundle required DLLs
+        shell: bash
+        run: |
+          ldd build/bin/Release/supertuxkart.exe | grep -i -E "msys64|mingw|clang" | awk '{print $3}' | xargs -I{} cp -n {} build/bin/Release/
       - name: Upload Windows binaries
         uses: actions/upload-artifact@v7
         with:
