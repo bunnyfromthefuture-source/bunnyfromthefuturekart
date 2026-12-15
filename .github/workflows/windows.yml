@@ -42,7 +42,7 @@ jobs:
       - name: Restore timestamps
         run: |
           ${{ env.wget }} https://github.com/MestreLion/git-tools/archive/refs/heads/main.zip
-          ${{ env.unzip }} main.zip
+          Expand-Archive -Path main.zip -DestinationPath .
           python git-tools-main/git-restore-mtime
       - name: List build cache restore keys
         shell : bash
