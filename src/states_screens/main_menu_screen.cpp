@@ -19,6 +19,7 @@
 #include "states_screens/main_menu_screen.hpp"
 
 #include "guiengine/widget.hpp"
+#include "guiengine/widgets/ribbon_widget.hpp"
 #include "input/device_manager.hpp"
 #include "input/input_manager.hpp"
 #include "main_loop.hpp"
@@ -64,9 +65,12 @@ void MainMenuScreen::init()
     // makes the first player's key bindings the default again.
     input_manager->getDeviceManager()->clearLatestUsedDevice();
 
-    Widget* first = getWidget("new");
-    if (first != NULL)
-        first->setFocusForPlayer(PLAYER_ID_GAME_MASTER);
+    RibbonWidget* main_ribbon = getWidget<RibbonWidget>("menu_main");
+    if (main_ribbon != NULL)
+    {
+        main_ribbon->select("new", PLAYER_ID_GAME_MASTER);
+        main_ribbon->setFocusForPlayer(PLAYER_ID_GAME_MASTER);
+    }
 
     DemoWorld::resetIdleTime();
 }   // init
@@ -77,7 +81,14 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
                                    const int playerID)
 {
 #ifndef SERVER_ONLY
-    if (name == "new")
+    // Each entry is an icon with a caption, living in a ribbon; the event comes
+    // from the ribbon and tells us which item (icon or caption) was activated.
+    RibbonWidget* ribbon = dynamic_cast<RibbonWidget*>(widget);
+    if (ribbon == NULL)
+        return;
+    const std::string selection = ribbon->getSelectionIDString(PLAYER_ID_GAME_MASTER);
+
+    if (selection == "new")
     {
         NetworkConfig::get()->unsetNetworking();
         KartSelectionScreen* s = OfflineKartSelectionScreen::getInstance();
@@ -85,7 +96,7 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
         s->setFromOverworld(false);
         s->push();
     }
-    else if (name == "multiplayer")
+    else if (selection == "multiplayer")
     {
         KartSelectionScreen* s = OfflineKartSelectionScreen::getInstance();
         NetworkConfig::get()->unsetNetworking();
@@ -93,11 +104,11 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
         s->setFromOverworld(false);
         s->push();
     }
-    else if (name == "options")
+    else if (selection == "options")
     {
         OptionsScreenGeneral::getInstance()->push();
     }
-    else if (name == "quit")
+    else if (selection == "quit")
     {
         StateManager::get()->popMenu();
     }

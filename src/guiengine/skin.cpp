@@ -16,6 +16,7 @@
 //  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "guiengine/skin.hpp"
+#include "guiengine/balloon_logo.hpp"
 
 #include <cassert>
 #include <stdexcept>
@@ -636,6 +637,43 @@ void Skin::chainLoad(std::string skin_id)
 } // chainLoad
 
 // ----------------------------------------------------------------------------
+/** Draws the pulsing glow behind a focused icon. Stock skins keep the classic
+ *  flat halo under the icon. A skin that defines a "focusHaloCentered"
+ *  element gets a round glow centred on the icon itself (icons are expected
+ *  to sit in the lower part of their square widget area).
+ */
+static void drawIconFocusGlow(const core::recti& rect, float grow)
+{
+#ifndef SERVER_ONLY
+    const float scale = (float)std::min(
+        irr_driver->getActualScreenSize().Height / 1080.0f,
+        irr_driver->getActualScreenSize().Width / 1350.0f);
+
+    auto centered = SkinConfig::m_render_params.find("focusHaloCentered::neutral");
+    if (centered != SkinConfig::m_render_params.end() &&
+        centered->second.getImage() != NULL)
+    {
+        ITexture* tex = centered->second.getImage();
+        const int cx = rect.UpperLeftCorner.X + rect.getWidth() / 2;
+        const int cy = rect.UpperLeftCorner.Y + (int)(rect.getHeight() * 0.62f);
+        const int size = (int)(rect.getWidth() * 0.72f + grow * 1.6f * scale);
+        draw2DImage(tex, core::recti(cx - size, cy - size, cx + size, cy + size),
+                    core::recti(0, 0, tex->getSize().Width, tex->getSize().Height),
+                    /*clipping*/ 0, /*color*/ 0, /*alpha*/ true);
+        return;
+    }
+
+    ITexture* tex = SkinConfig::m_render_params["focusHalo::neutral"].getImage();
+    const int cx = rect.UpperLeftCorner.X + rect.getWidth() / 2;
+    const int cy = rect.LowerRightCorner.Y;
+    const int size = (int)((90.0f + grow) * scale);
+    draw2DImage(tex, core::recti(cx - size, cy - size / 2, cx + size, cy + size / 2),
+                core::recti(0, 0, tex->getSize().Width, tex->getSize().Height),
+                /*clipping*/ 0, /*color*/ 0, /*alpha*/ true);
+#endif
+}   // drawIconFocusGlow
+
+// ----------------------------------------------------------------------------
 void Skin::drawBgImage()
 {
 #ifndef SERVER_ONLY
@@ -725,6 +763,17 @@ void Skin::drawBgImage()
                 /* no clipping */0, /*color*/ 0,
                 /*alpha*/false);
     irr_driver->getVideoDriver()->enableMaterial2D(false);
+
+    // Skins that define a balloon logo get it swaying over the background
+    // (the string is a separate texture so it can be drawn as a moving curve).
+    auto logo = SkinConfig::m_render_params.find("balloonLogo::neutral");
+    auto str  = SkinConfig::m_render_params.find("balloonString::neutral");
+    if (logo != SkinConfig::m_render_params.end() &&
+        str  != SkinConfig::m_render_params.end())
+    {
+        BalloonLogo::getInstance()->draw(logo->second.getImage(),
+                                         str->second.getImage(), dest);
+    }
 #endif
 }   // drawBgImage
 
@@ -1328,6 +1377,12 @@ SColor Skin::getColor(const std::string &name)
 }   // getColor
 
 // ----------------------------------------------------------------------------
+bool Skin::hasColor(const std::string &name)
+{
+    return SkinConfig::m_colors.find(name) != SkinConfig::m_colors.end();
+}   // hasColor
+
+// ----------------------------------------------------------------------------
 void Skin::drawRibbon(const core::recti &rect, Widget* widget,
                       const bool pressed, bool focused)
 {
@@ -1665,31 +1720,7 @@ void Skin::drawRibbonChild(const core::recti &rect, Widget* widget,
                 if (glow_effect > 6.2832f /* 2*PI */) glow_effect -= 6.2832f;
                 float grow = 10.0f * sinf(glow_effect);
 
-                const int glow_center_x = rect.UpperLeftCorner.X
-                    + rect.getWidth() / 2;
-                const int glow_center_y = rect.LowerRightCorner.Y;
-
-                ITexture* tex_ficonhighlight =
-                    SkinConfig::m_render_params["focusHalo::neutral"]
-                    .getImage();
-                const int texture_w = tex_ficonhighlight->getSize().Width;
-                const int texture_h = tex_ficonhighlight->getSize().Height;
-
-                core::recti source_area(0, 0, texture_w, texture_h);
-
-                float scale = (float)std::min(irr_driver->getActualScreenSize().Height / 1080.0f,
-                                            irr_driver->getActualScreenSize().Width / 1350.0f);
-                int size = (int)((90.0f + grow) * scale);
-                const core::recti rect2(glow_center_x - size,
-                                        glow_center_y - size / 2,
-                                        glow_center_x + size,
-                                        glow_center_y + size / 2);
-
-                draw2DImage(tex_ficonhighlight, rect2,
-                    source_area,
-                    /*clipping*/ 0,
-                    /*color*/ 0,
-                    /*alpha*/true);
+                drawIconFocusGlow(rect, grow);
             }
             // if we're not using glow, draw square focus instead
             else
@@ -2008,28 +2039,7 @@ void Skin::drawIconButton(const core::recti &rect, Widget* widget,
         if (glow_effect > 6.2832f /* 2*PI */) glow_effect -= 6.2832f;
         float grow = 10*sinf(glow_effect);
 
-        const int glow_center_x = rect.UpperLeftCorner.X+rect.getWidth()/2;
-        const int glow_center_y = rect.LowerRightCorner.Y;
-
-        ITexture* tex_ficonhighlight =
-            SkinConfig::m_render_params["focusHalo::neutral"].getImage();
-        const int texture_w = tex_ficonhighlight->getSize().Width;
-        const int texture_h = tex_ficonhighlight->getSize().Height;
-
-        core::recti source_area = core::recti(0, 0, texture_w, texture_h);
-
-        float scale = (float)std::min(irr_driver->getActualScreenSize().Height / 1080.0f,
-                                    irr_driver->getActualScreenSize().Width / 1350.0f);
-        int size = (int)((90.0f + grow) * scale);
-        const core::recti rect2(glow_center_x - size,
-                                glow_center_y - size / 2,
-                                glow_center_x + size,
-                                glow_center_y + size / 2);
-
-        draw2DImage(tex_ficonhighlight, rect2,
-                                            source_area,
-                                            0 /* no clipping */, 0,
-                                            true /* alpha */);
+        drawIconFocusGlow(rect, grow);
     }
 
     core::recti sized_rect = rect;

@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- LBA Kart main menu: four centred slab buttons under the balloon logo.
-     The logo and background are drawn by the skin/balloon layer, not by this layout. -->
+<!-- LBA Kart main menu. The background and the swaying balloon logo are drawn by the skin;
+     the four entries are icons with a caption underneath (icon and caption act as one button).
+     Positions follow the 1440x895 mockup: three entries bottom-left, Exit Game bottom-right. -->
 <stkgui>
-    <div x="0" y="0" width="100%" height="100%" layout="vertical-row" >
-        <spacer width="10" height="37%"/>
+    <buttonbar id="menu_main" x="0%" y="72%" width="50%" height="28%" align="left">
+        <icon-button id="new" width="128" height="128" icon="gui/icons/lba_1player.png"
+                     I18N="Main menu button" text="1 Player"/>
+        <icon-button id="multiplayer" width="128" height="128" icon="gui/icons/lba_2players.png"
+                     I18N="Main menu button" text="2 Players"/>
+        <icon-button id="options" width="128" height="128" icon="gui/icons/lba_options.png"
+                     I18N="Main menu button" text="Options"/>
+    </buttonbar>
 
-        <button id="new" width="42%" height="10%" align="center"
-                I18N="Main menu button" text="Singleplayer"/>
-        <spacer width="10" height="2%"/>
-
-        <button id="multiplayer" width="42%" height="10%" align="center"
-                I18N="Main menu button" text="Splitscreen Multiplayer"/>
-        <spacer width="10" height="2%"/>
-
-        <button id="options" width="42%" height="10%" align="center"
-                I18N="Main menu button" text="Options"/>
-        <spacer width="10" height="2%"/>
-
-        <button id="quit" width="42%" height="10%" align="center"
-                I18N="Main menu button" text="Quit"/>
-    </div>
+    <buttonbar id="menu_exit" x="83%" y="72%" width="17%" height="28%" align="right">
+        <icon-button id="quit" width="128" height="128" icon="gui/icons/lba_quit.png"
+                     I18N="Main menu button" text="Exit Game"/>
+    </buttonbar>
 </stkgui>

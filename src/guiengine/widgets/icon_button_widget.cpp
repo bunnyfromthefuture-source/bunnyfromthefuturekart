@@ -22,6 +22,7 @@
 #include "graphics/stk_tex_manager.hpp"
 #include "guiengine/engine.hpp"
 #include "guiengine/scalable_font.hpp"
+#include "guiengine/skin.hpp"
 #include "io/file_manager.hpp"
 #include "utils/log.hpp"
 #include "utils/string_utils.hpp"
@@ -157,6 +158,11 @@ void IconButtonWidget::add()
         setLabelFont();
 
         m_label->setTextRestrainedInside(false);
+
+        // A skin can give icon labels their own colour (e.g. white text over
+        // a busy background), independent of the button text colour.
+        if (Skin::hasColor("menu_icon_label::neutral"))
+            m_label->setOverrideColor(Skin::getColor("menu_icon_label::neutral"));
     }
 
     // ---- IDs

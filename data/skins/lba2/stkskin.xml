@@ -30,4 +30,22 @@ and is not distributed with the code.
 <color type="text" state="neutral" r="20" g="30" b="80" />
 <color type="text" state="focused" r="255" g="255" b="255" />
 
+<!-- ===== LBA Kart menu layer ===== -->
+<!-- the balloon logo and its tether string (drawn by GUIEngine::BalloonLogo over the background) -->
+<element type="balloonLogo" image="logo.png"/>
+<element type="balloonString" image="balloon_string.png"/>
+
+<!-- round golden glow behind a focused / hovered icon (centred on the icon) -->
+<element type="focusHaloCentered" image="glow.png"/>
+
+<!-- icon labels stay white whatever the state; they are not affected by focus -->
+<color type="menu_icon_label" state="neutral" r="255" g="255" b="255" />
+
+<!-- loading screen: flat black with a single white "Loading..." -->
+<color type="loading_background" state="neutral" r="0" g="0" b="0" />
+
+<!-- title font gradient (also used by the Loading text): white for now -->
+<color type="font" state="top" a="255" r="255" g="255" b="255" />
+<color type="font" state="bottom" a="255" r="255" g="255" b="255" />
+
 </skin>

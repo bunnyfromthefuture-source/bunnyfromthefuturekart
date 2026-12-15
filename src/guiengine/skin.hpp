@@ -350,6 +350,8 @@ namespace GUIEngine
         void chainLoad(std::string skin_id);
         void resetBackgroundImage() { m_bg_image = NULL; }
         static video::SColor getColor(const std::string &name);
+        /** True if the active skin (or its base) defines this colour. */
+        static bool hasColor(const std::string &name);
         void renderSections(PtrVector<Widget>* within_vector=NULL);
         void drawBgImage();
         void drawBGFadeColor();
