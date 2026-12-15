@@ -30,7 +30,7 @@ jobs:
       - name: Restore timestamps
         run: |
           ${{ env.wget }} https://github.com/MestreLion/git-tools/archive/refs/heads/main.zip
-          Expand-Archive -Path main.zip -DestinationPath .
+          Expand-Archive -Path main.zip -DestinationPath . -Force
           python git-tools-main/git-restore-mtime
       - name: List build cache restore keys
         shell: bash
@@ -59,7 +59,7 @@ jobs:
       - name: Download dependencies
         run: |
           ${{ env.wget }} https://github.com/supertuxkart/dependencies/releases/download/preview/dependencies-win-${{ matrix.arch }}.zip
-          Expand-Archive -Path dependencies-win-${{ matrix.arch }}.zip -DestinationPath
+          Expand-Archive -Path dependencies-win-${{ matrix.arch }}.zip -DestinationPath . -Force
       - name: Configure build for MSVC
         run: |
           mkdir -Force build
