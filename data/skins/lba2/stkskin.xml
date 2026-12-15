@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+LBA Kart skin: faceted, flat-shaded "polygon slab" look in the colours of the balloon logo.
+Everything not listed here is inherited from the cartoon skin (see SKIN_MAKING.md).
+The font LBA2Pixel.ttf is generated from the player's own LBA2 copy by tools/lba2_font_to_ttf.py
+and is not distributed with the code.
+-->
+<skin base_theme_name="LBA2" variant_name="Classic" author="LBA Kart" base_theme="cartoon">
+
+<advanced normal_ttf="LBA2Pixel.ttf" digit_ttf="LBA2Pixel.ttf" />
+
+<element type="background" image="background.jpg" horizontal-cut="true" vertical-cut="true"/>
+
+<element type="button" state="neutral" image="button.png"
+      left_border="40" right_border="40" top_border="12" bottom_border="12"
+      preserve_h_aspect_ratios="false" hborder_out_portion="0" vborder_out_portion="0"
+      h_inner_padding="0.15" v_inner_padding="0.35"/>
+
+<element type="button" state="focused" image="button_focused.png"
+      left_border="40" right_border="40" top_border="12" bottom_border="12"
+      preserve_h_aspect_ratios="false" hborder_out_portion="0" vborder_out_portion="0"
+      h_inner_padding="0.15" v_inner_padding="0.35"/>
+
+<element type="button" state="deactivated" image="button_inactive.png"
+      left_border="40" right_border="40" top_border="12" bottom_border="12"
+      preserve_h_aspect_ratios="false" hborder_out_portion="0" vborder_out_portion="0"
+      h_inner_padding="0.15" v_inner_padding="0.35"/>
+
+<!-- dark text on the yellow slab, white text on the orange focused slab (same as cartoon) -->
+<color type="text" state="neutral" r="20" g="30" b="80" />
+<color type="text" state="focused" r="255" g="255" b="255" />
+
+</skin>
