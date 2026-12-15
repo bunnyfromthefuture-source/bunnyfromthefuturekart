@@ -71,21 +71,7 @@ jobs:
           cmake --build . --config Release
       - name: Bundle required DLLs
         run: |
-          $exe = "build/bin/Release/supertuxkart.exe"
-          $dlls = llvm-objdump -p $exe | Select-String "DLL Name:" | ForEach-Object { ($_ -split "DLL Name:\s*")[1].Trim() }
-          Write-Host "Required DLLs: $($dlls -join ', ')"
-          $searchPaths = @("dependencies", "C:\Program Files", "C:\msys64", "C:\Strawberry", "C:\tools")
-          foreach ($dll in $dlls) {
-            if ($dll -match "^(KERNEL32|USER32|GDI32|ADVAPI32|SHELL32|OLE32|OLEAUT32|WS2_32|WINMM|IMM32|VERSION|SETUPAPI|CRYPT32|BCRYPT|OPENGL32|GLU32|D3D|DXGI|XINPUT|AVRT|MSVCRT|UCRTBASE|VCRUNTIME|API-MS-WIN)") { continue }
-            $found = Get-ChildItem -Path $searchPaths -Filter $dll -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($found) {
-              Write-Host "Copying $($found.FullName)"
-              Copy-Item -Path $found.FullName -Destination "build/bin/Release/" -Force
-            }
-          }
-          if (-not (Test-Path "build/bin/Release/libc++.dll")) {
-            Write-Error "libc++.dll was still not found!"
-          }
+          Get-ChildItem -Path . -Filter "*.dll" -Recurse | Where-Object { $_.FullName -notmatch "\\build\\" } | Copy-Item -Destination "build/bin/Release/" -Force
       - name: Upload Windows binaries
         uses: actions/upload-artifact@v7
         with:
