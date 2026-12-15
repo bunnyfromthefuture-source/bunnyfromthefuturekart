@@ -72,7 +72,7 @@ jobs:
       - name: Bundle required DLLs
         run: |
           Get-ChildItem -Path . -Filter "*.dll" -Recurse | Where-Object { $_.FullName -notmatch "\\build\\" } | Copy-Item -Destination "build/bin/Release/" -Force
-          ${{ env.wget }} /mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-x86_64.zip
+          ${{ env.wget }} https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-x86_64.zip
           Expand-Archive -Path llvm-mingw-20260616-msvcrt-x86_64.zip -DestinationPath llvm-temp -Force
           Get-ChildItem -Path "llvm-temp" -Include "libc++.dll", "libunwind.dll" -Recurse | Copy-Item -Destination "build/bin/Release/" -Force
       - name: Upload Windows binaries
