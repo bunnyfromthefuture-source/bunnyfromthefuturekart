@@ -1,3 +1,4 @@
+//
 //  SuperTuxKart - a fun racing game with go-kart
 //  Copyright (C) 2009-2015 Marianne Gagnon
 //
@@ -20,12 +21,9 @@
 
 #include "guiengine/screen.hpp"
 
-namespace GUIEngine { class Widget;       class ListWidget;
-                      class ButtonWidget; class IconButtonWidget;
-                      class STKModifiedSpriteBank; }
-
 /**
-  * \brief Handles the main menu
+  * \brief LBA Kart main menu: Singleplayer, Splitscreen Multiplayer, Options, Quit.
+  *        (Story mode, online, add-ons, news and the debug buttons were removed.)
   * \ingroup states_screens
   */
 class MainMenuScreen : public GUIEngine::Screen, public GUIEngine::ScreenSingleton<MainMenuScreen>
@@ -33,36 +31,15 @@ class MainMenuScreen : public GUIEngine::Screen, public GUIEngine::ScreenSinglet
 private:
     friend class GUIEngine::ScreenSingleton<MainMenuScreen>;
 
-    /** Keep the widget to to the user name. */
-    GUIEngine::ButtonWidget *m_user_id;
-
-    core::stringw m_news_text;
-
     MainMenuScreen();
 public:
-    virtual void onUpdate(float delta) OVERRIDE;
-
-    /** \brief implement callback from parent class GUIEngine::Screen */
     virtual void loadedFromFile() OVERRIDE;
-    
-    /** \brief implement callback from parent class GUIEngine::Screen */
-    virtual void beforeAddingWidget() OVERRIDE;
 
-    /** \brief implement callback from parent class GUIEngine::Screen */
     virtual void eventCallback(GUIEngine::Widget* widget, const std::string& name,
                                const int playerID) OVERRIDE;
 
-    /** \brief implement callback from parent class GUIEngine::Screen */
     virtual void init() OVERRIDE;
 
-    /** \brief implement callback from parent class GUIEngine::Screen */
-    virtual void tearDown() OVERRIDE;
-
-    /** \brief implement callback from parent class GUIEngine::Screen */
-    virtual void onDisabledItemClicked(const std::string& item) OVERRIDE;
-
-    /** \brief implement optional callback from parent
-     *  class GUIEngine::Screen */
     virtual bool onEscapePressed() OVERRIDE;
 };
 
