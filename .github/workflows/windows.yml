@@ -70,9 +70,9 @@ jobs:
         run: |
           cmake --build . --config Release
       - name: Bundle required DLLs
-        shell: bash
         run: |
-          ldd build/bin/Release/supertuxkart.exe | grep -i -E "msys64|mingw|clang" | awk '{print $3}' | xargs -I{} cp -n {} build/bin/Release/
+          Get-ChildItem -Path "C:\msys64" -Filter "*.dll" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -in @("libc++.dll", "libunwind.dll", "libwinpthread-1.dll", "libgcc_s_seh-1.dll", "libstdc++-6.dll") } | Copy-Item -Destination "build/bin/Release/" -Force
+          Get-ChildItem -Path "dependencies" -Filter "*.dll" -Recurse -ErrorAction SilentlyContinue | Copy-Item -Destination "build/bin/Release/" -Force
       - name: Upload Windows binaries
         uses: actions/upload-artifact@v7
         with:
