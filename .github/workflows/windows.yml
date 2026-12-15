@@ -59,7 +59,7 @@ jobs:
       - name: Download dependencies
         run: |
           ${{ env.wget }} https://github.com/supertuxkart/dependencies/releases/download/preview/dependencies-win-${{ matrix.arch }}.zip
-          ${{ env.unzip }} dependencies-win-${{ matrix.arch }}.zip
+          Expand-Archive -Path dependencies-win-${{ matrix.arch }}.zip -DestinationPath
       - name: Configure build for MSVC
         run: |
           mkdir -Force build
