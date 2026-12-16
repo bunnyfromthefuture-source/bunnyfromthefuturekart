@@ -1469,6 +1469,25 @@ namespace GUIEngine
 
         if (clearIcons) g_loading_icons.clear();
 
+        // Skins can ask for a minimal loading screen: a flat colour and a
+        // single centred "Loading..." text (LBA Kart). No clock, tips or icons.
+        if (Skin::hasColor("loading_background::neutral"))
+        {
+            core::dimension2d<u32> fs =
+                GUIEngine::getDriver()->getCurrentRenderTargetSize();
+            GL32_draw2DRectangle(Skin::getColor("loading_background::neutral"),
+                core::rect<s32>(0, 0, (s32)fs.Width, (s32)fs.Height));
+            irr_driver->getVideoDriver()->enableMaterial2D();
+            const float old_scale = g_title_font->getScale();
+            g_title_font->setScale(old_scale * 1.9f);
+            g_title_font->draw(_("Loading..."),
+                core::rect<s32>(0, 0, (s32)fs.Width, (s32)fs.Height),
+                SColor(255, 255, 255, 255), true /* center h */,
+                true /* center v */);
+            g_title_font->setScale(old_scale);
+            return;
+        }
+
         g_skin->drawBgImage();
         ITexture* loading =
             irr_driver->getTexture(file_manager->getAsset(FileManager::GUI_ICON,

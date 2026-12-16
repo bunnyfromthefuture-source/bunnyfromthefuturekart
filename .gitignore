@@ -95,3 +95,4 @@ lib/libadrenotools
 lib/mesa
 
 .DS_Store
+data/skins/lba2/data/ttf/
