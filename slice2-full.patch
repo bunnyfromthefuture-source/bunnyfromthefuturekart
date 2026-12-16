@@ -1,0 +1,1463 @@
+diff --git a/.gitignore b/.gitignore
+index a734ce4..bc6330b 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -95,3 +95,4 @@ lib/libadrenotools
+ lib/mesa
+ 
+ .DS_Store
++data/skins/lba2/data/ttf/
+diff --git a/data/gui/screens/main_menu.stkgui b/data/gui/screens/main_menu.stkgui
+index b64b012..363de6b 100644
+--- a/data/gui/screens/main_menu.stkgui
++++ b/data/gui/screens/main_menu.stkgui
+@@ -1,79 +1,19 @@
+ <?xml version="1.0" encoding="UTF-8"?>
++<!-- LBA Kart main menu. The background and the swaying balloon logo are drawn by the skin;
++     the four entries are icons with a caption underneath (icon and caption act as one button).
++     Positions follow the 1440x895 mockup: three entries bottom-left, Exit Game bottom-right. -->
+ <stkgui>
+-    <div x="0" y="0" width="100%" height="100%" layout="vertical-row" >
+-        <icon id="logo" align="center" proportion="5" width="90%" icon="gui/icons/logo.png"/>
+-
+-        <buttonbar id="menu_toprow" proportion="3" width="90%" align="center">
+-            <icon-button id="story" width="128" height="128"
+-                         icon="gui/icons/menu_story.png" focus_icon="gui/icons/menu_story_focus.png"
+-                         I18N="Main menu button"  text="Story Mode" word_wrap="true"/>
+-            <icon-button id="new" width="128" height="128"
+-                         icon="gui/icons/menu_race.png" focus_icon="gui/icons/menu_race_focus.png"
+-                         I18N="Main menu button" text="Singleplayer" word_wrap="true"/>
+-            <icon-button id="multiplayer" width="128" height="128"
+-                         icon="gui/icons/menu_multi.png" focus_icon="gui/icons/menu_multi_focus.png"
+-                         I18N="Main menu button" text="Splitscreen Multiplayer" word_wrap="true"/>
+-            <icon-button id="online" width="128" height="128"
+-                         icon="gui/icons/menu_online.png" focus_icon="gui/icons/menu_online_focus.png"
+-                         I18N="Main menu button" text="Online" word_wrap="true"/>
+-            <icon-button id="addons" width="128" height="128"
+-                         icon="gui/icons/menu_addons.png" focus_icon="gui/icons/menu_addons_focus.png"
+-                         I18N="Main menu button"  text="Addons" word_wrap="true"/>
+-        </buttonbar>
+-
+-        <spacer width="10" height="6%"/>
+-
+-        <div width="100%" height="3f" layout="vertical-row" >
+-
+-            <spacer width="10" height="25%"/>
+-
+-            <bottombar width="100%" height="75%" layout="horizontal-row">
+-
+-                <spacer width="10" height="10" />
+-
+-                <label proportion="3" height="100%" id="info_addons"
+-                    I18N="In the main screen"
+-                    text=""
+-                    align="center" text_align="left" />
+-
+-                <spacer width="10" height="10" />
+-
+-                <buttonbar id="menu_bottomrow" x="0" y="0" width="42%" height="100%" align="center">
+-                    <icon-button id="test_gpwin" width="64" height="64" icon="gui/icons/main_options.png"
+-                                raw_text="TEST: GPWin" label_location="hover"/>
+-                    <icon-button id="test_gplose" width="64" height="64" icon="gui/icons/main_options.png"
+-                                raw_text="TEST: GPLose" label_location="hover"/>
+-                    <icon-button id="test_unlocked" width="64" height="64" icon="gui/icons/main_options.png"
+-                                raw_text="TEST: Unlocked" label_location="hover"/>
+-                    <icon-button id="test_unlocked2" width="64" height="64" icon="gui/icons/main_options.png"
+-                                raw_text="TEST: Unlocked 2" label_location="hover"/>
+-                    <icon-button id="test_intro" width="64" height="64" icon="gui/icons/main_options.png"
+-                                raw_text="TEST: Intro" label_location="hover"/>
+-                    <icon-button id="test_outro" width="64" height="64" icon="gui/icons/main_options.png"
+-                                raw_text="TEST: Outro" label_location="hover"/>
+-                    <icon-button id="options" width="64" height="64" icon="gui/icons/main_options.png"
+-                                I18N="In the main screen"  text="Options" label_location="hover"/>
+-                    <icon-button id="help" width="64" height="64" icon="gui/icons/main_help.png"
+-                                I18N="In the main screen" text="Help" label_location="hover"/>
+-                    <icon-button id="startTutorial" width="64" height="64" icon="gui/icons/tutorial.png"
+-                                I18N="In the main screen" text="Tutorial" label_location="hover"/>
+-                    <icon-button id="highscores" width="64" height="64" icon="gui/icons/crown.png"
+-                                I18N="In the main screen" text="High Scores" label_location="hover"/>
+-                    <icon-button id="achievements" width="64" height="64" icon="gui/icons/gp_copy.png"
+-                                I18N="In the main screen" text="Achievements" label_location="hover"/>
+-                    <icon-button id="gpEditor" width="64" height="64" icon="gui/icons/gpeditor.png"
+-                                I18N="In the main screen" text="Grand Prix Editor" label_location="hover"/>
+-                    <icon-button id="about" width="64" height="64" icon="gui/icons/main_about.png"
+-                                I18N="In the main screen" text="About" label_location="hover"/>
+-                    <icon-button id="quit" width="64" height="64" icon="gui/icons/main_quit.png"
+-                                I18N="In the main screen" text="Quit" label_location="hover"/>
+-                </buttonbar>
+-
+-            </bottombar>
+-        </div>
+-    </div>
+-
+-    <div x="0" y="0" width="100%" height="fit" layout="vertical-row">
+-        <button id="user-id" width="12f" height="fit" align="right"/>
+-    </div>
++    <buttonbar id="menu_main" x="0%" y="72%" width="50%" height="28%" align="left">
++        <icon-button id="new" width="128" height="128" icon="gui/icons/lba_1player.png"
++                     I18N="Main menu button" text="1 Player"/>
++        <icon-button id="multiplayer" width="128" height="128" icon="gui/icons/lba_2players.png"
++                     I18N="Main menu button" text="2 Players"/>
++        <icon-button id="options" width="128" height="128" icon="gui/icons/lba_options.png"
++                     I18N="Main menu button" text="Options"/>
++    </buttonbar>
++
++    <buttonbar id="menu_exit" x="83%" y="72%" width="17%" height="28%" align="right">
++        <icon-button id="quit" width="128" height="128" icon="gui/icons/lba_quit.png"
++                     I18N="Main menu button" text="Exit Game"/>
++    </buttonbar>
+ </stkgui>
+diff --git a/data/skins/lba2/stkskin.xml b/data/skins/lba2/stkskin.xml
+new file mode 100644
+index 0000000..ecd4e93
+--- /dev/null
++++ b/data/skins/lba2/stkskin.xml
+@@ -0,0 +1,51 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++LBA Kart skin: faceted, flat-shaded "polygon slab" look in the colours of the balloon logo.
++Everything not listed here is inherited from the cartoon skin (see SKIN_MAKING.md).
++The font LBA2Pixel.ttf is generated from the player's own LBA2 copy by tools/lba2_font_to_ttf.py
++and is not distributed with the code.
++-->
++<skin base_theme_name="LBA2" variant_name="Classic" author="LBA Kart" base_theme="cartoon">
++
++<advanced normal_ttf="LBA2Pixel.ttf" digit_ttf="LBA2Pixel.ttf" />
++
++<element type="background" image="background.jpg" horizontal-cut="true" vertical-cut="true"/>
++
++<element type="button" state="neutral" image="button.png"
++      left_border="40" right_border="40" top_border="12" bottom_border="12"
++      preserve_h_aspect_ratios="false" hborder_out_portion="0" vborder_out_portion="0"
++      h_inner_padding="0.15" v_inner_padding="0.35"/>
++
++<element type="button" state="focused" image="button_focused.png"
++      left_border="40" right_border="40" top_border="12" bottom_border="12"
++      preserve_h_aspect_ratios="false" hborder_out_portion="0" vborder_out_portion="0"
++      h_inner_padding="0.15" v_inner_padding="0.35"/>
++
++<element type="button" state="deactivated" image="button_inactive.png"
++      left_border="40" right_border="40" top_border="12" bottom_border="12"
++      preserve_h_aspect_ratios="false" hborder_out_portion="0" vborder_out_portion="0"
++      h_inner_padding="0.15" v_inner_padding="0.35"/>
++
++<!-- dark text on the yellow slab, white text on the orange focused slab (same as cartoon) -->
++<color type="text" state="neutral" r="20" g="30" b="80" />
++<color type="text" state="focused" r="255" g="255" b="255" />
++
++<!-- ===== LBA Kart menu layer ===== -->
++<!-- the balloon logo and its tether string (drawn by GUIEngine::BalloonLogo over the background) -->
++<element type="balloonLogo" image="logo.png"/>
++<element type="balloonString" image="balloon_string.png"/>
++
++<!-- round golden glow behind a focused / hovered icon (centred on the icon) -->
++<element type="focusHaloCentered" image="glow.png"/>
++
++<!-- icon labels stay white whatever the state; they are not affected by focus -->
++<color type="menu_icon_label" state="neutral" r="255" g="255" b="255" />
++
++<!-- loading screen: flat black with a single white "Loading..." -->
++<color type="loading_background" state="neutral" r="0" g="0" b="0" />
++
++<!-- title font gradient (also used by the Loading text): white for now -->
++<color type="font" state="top" a="255" r="255" g="255" b="255" />
++<color type="font" state="bottom" a="255" r="255" g="255" b="255" />
++
++</skin>
+diff --git a/sources.cmake b/sources.cmake
+index ba4868d..4e4bc88 100644
+--- a/sources.cmake
++++ b/sources.cmake
+@@ -4,3 +4,4 @@ file(GLOB_RECURSE STK_HEADERS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "src/*.hpp")
+ file(GLOB_RECURSE STK_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "src/*.cpp")
+ file(GLOB_RECURSE STK_SHADERS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "data/shaders/*")
+ file(GLOB_RECURSE STK_RESOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "${PROJECT_BINARY_DIR}/tmp/*.rc")
++# LBA Kart: added src/guiengine/balloon_logo.{cpp,hpp} and balloon_physics.hpp (re-run cmake)
+diff --git a/src/config/user_config.hpp b/src/config/user_config.hpp
+index 72ef2cc..326aa50 100644
+--- a/src/config/user_config.hpp
++++ b/src/config/user_config.hpp
+@@ -1269,7 +1269,7 @@ namespace UserConfigParams
+                            "If debug logging should be enabled for rich presence") );
+ 
+     PARAM_PREFIX StringUserConfigParam      m_skin_file
+-            PARAM_DEFAULT(  StringUserConfigParam("classic", "skin_name",
++            PARAM_DEFAULT(  StringUserConfigParam("lba2", "skin_name",
+                                                   "Name of the skin to use") );
+ 
+     // ---- settings for minimap display
+diff --git a/src/guiengine/balloon_logo.cpp b/src/guiengine/balloon_logo.cpp
+new file mode 100644
+index 0000000..89b340d
+--- /dev/null
++++ b/src/guiengine/balloon_logo.cpp
+@@ -0,0 +1,121 @@
++//  SuperTuxKart - a fun racing game with go-kart
++//  Copyright (C) 2009-2015 Marianne Gagnon
++//
++//  This program is free software; you can redistribute it and/or
++//  modify it under the terms of the GNU General Public License
++//  as published by the Free Software Foundation; either version 3
++//  of the License, or (at your option) any later version.
++//
++//  This program is distributed in the hope that it will be useful,
++//  but WITHOUT ANY WARRANTY; without even the implied warranty of
++//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++//  GNU General Public License for more details.
++//
++//  You should have received a copy of the GNU General Public License
++//  along with this program; if not, write to the Free Software
++//  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++
++#include "guiengine/balloon_logo.hpp"
++
++#include "graphics/2dutils.hpp"
++#include "graphics/irr_driver.hpp"
++#include "utils/time.hpp"
++
++#include <algorithm>
++#include <cmath>
++
++#include <ITexture.h>
++#include <SColor.h>
++
++using namespace irr;
++
++namespace GUIEngine
++{
++// Layout in "design pixels" of the 1794x1115 background (taken from the mockup):
++// logo left/top/width, and where on the logo image the strings are knotted.
++static const float LOGO_X = 645.0f, LOGO_Y = 26.0f, LOGO_W = 502.0f;
++static const float KNOT_U = 0.505f, KNOT_V = 655.0f / 698.0f;
++static const float DESIGN_W = 1794.0f;
++
++BalloonLogo::BalloonLogo() : m_last_time_ms(0), m_started(false)
++{
++    m_physics.warmUp();
++}   // BalloonLogo
++
++// ----------------------------------------------------------------------------
++void BalloonLogo::draw(video::ITexture* logo, video::ITexture* string_tex,
++                       const core::recti& bg_dest)
++{
++#ifndef SERVER_ONLY
++    if (logo == NULL || string_tex == NULL) return;
++
++    // ---- time step
++    const uint64_t now = StkTime::getMonoTimeMs();
++    float dt = m_started ? (float)(now - m_last_time_ms) / 1000.0f : 0.0f;
++    m_last_time_ms = now;
++    m_started = true;
++    m_physics.advance(dt);
++
++    // ---- design space -> screen. The balloon follows the background's scale
++    // and horizontal position; when the screen is so wide that the top of the
++    // background is cropped, it stays pinned to the top of the screen instead.
++    const float s  = bg_dest.getWidth() / DESIGN_W;
++    const float ox = (float)bg_dest.UpperLeftCorner.X;
++    const float oy = (float)std::max(bg_dest.UpperLeftCorner.Y, 0);
++    auto X = [&](float x) { return ox + x * s; };
++    auto Y = [&](float y) { return oy + y * s; };
++
++    const float logo_h = LOGO_W * (float)logo->getSize().Height
++                                / (float)logo->getSize().Width;
++    const float knot_x = LOGO_X + KNOT_U * LOGO_W;
++    const float knot_y = LOGO_Y + KNOT_V * logo_h;
++    const float anchor_x = knot_x;
++    const float anchor_y = knot_y + m_physics.m_length;
++
++    const std::vector<BalloonPhysics::Point> pts =
++                                    m_physics.stringPoints(anchor_x, anchor_y);
++
++    // ---- the string, drawn as short textured quads (shadow first)
++    const core::recti str_src(0, 0, (s32)string_tex->getSize().Width,
++                                    (s32)string_tex->getSize().Height);
++    const float thick = std::max(3.2f, 4.0f * s);
++    for (int pass = 0; pass < 2; pass++)
++    {
++        const float sx = (pass == 0) ? 2.2f * s : 0.0f;
++        const float sy = (pass == 0) ? 2.5f * s : 0.0f;
++        const video::SColor col = (pass == 0) ? video::SColor(95, 40, 30, 60)
++                                              : video::SColor(255, 236, 234, 242);
++        for (size_t i = 0; i + 1 < pts.size(); i++)
++        {
++            const float x0 = X(pts[i].first) + sx,     y0 = Y(pts[i].second) + sy;
++            const float x1 = X(pts[i + 1].first) + sx, y1 = Y(pts[i + 1].second) + sy;
++            const float vx = x1 - x0, vy = y1 - y0;
++            const float len = std::sqrt(vx * vx + vy * vy) + 1.5f;
++            const float cx = (x0 + x1) * 0.5f, cy = (y0 + y1) * 0.5f;
++            const core::recti dest((s32)std::lround(cx - thick * 0.5f),
++                                   (s32)std::lround(cy - len * 0.5f),
++                                   (s32)std::lround(cx + thick * 0.5f),
++                                   (s32)std::lround(cy + len * 0.5f));
++            draw2DImageRotationColor(string_tex, dest, str_src, NULL,
++                                     std::atan2(-vx, vy), col);
++        }
++    }
++
++    // ---- the logo, rotated about its knot which sits on the end of the string
++    const BalloonPhysics::Point tp = m_physics.tip(anchor_x, anchor_y);
++    const float phi = m_physics.m_phi;
++    const float dx = (LOGO_X + LOGO_W * 0.5f) - knot_x;      // knot -> logo centre
++    const float dy = (LOGO_Y + logo_h * 0.5f) - knot_y;
++    const float c = std::cos(phi), sn = std::sin(phi);
++    const float ccx = X(tp.first  + dx * c - dy * sn);
++    const float ccy = Y(tp.second + dx * sn + dy * c);
++    const float hw = LOGO_W * s * 0.5f, hh = logo_h * s * 0.5f;
++    const core::recti dest((s32)std::lround(ccx - hw), (s32)std::lround(ccy - hh),
++                           (s32)std::lround(ccx + hw), (s32)std::lround(ccy + hh));
++    draw2DImageRotationColor(logo, dest,
++        core::recti(0, 0, (s32)logo->getSize().Width, (s32)logo->getSize().Height),
++        NULL, phi, video::SColor(255, 255, 255, 255));
++#endif
++}   // draw
++
++}   // namespace GUIEngine
+diff --git a/src/guiengine/balloon_logo.hpp b/src/guiengine/balloon_logo.hpp
+new file mode 100644
+index 0000000..be9aa36
+--- /dev/null
++++ b/src/guiengine/balloon_logo.hpp
+@@ -0,0 +1,41 @@
++//  LBA Kart - swaying balloon logo drawn on top of the menu background
++//
++//  This program is free software; you can redistribute it and/or
++//  modify it under the terms of the GNU General Public License
++//  as published by the Free Software Foundation; either version 3
++//  of the License, or (at your option) any later version.
++
++#ifndef HEADER_BALLOON_LOGO_HPP
++#define HEADER_BALLOON_LOGO_HPP
++
++#include "guiengine/balloon_physics.hpp"
++#include "utils/no_copy.hpp"
++#include "utils/singleton.hpp"
++
++#include <rect.h>
++
++namespace irr { namespace video { class ITexture; } }
++
++namespace GUIEngine
++{
++/** Draws the logo balloon and its tether string over the background image.
++ *  Both textures come from the active skin ("balloonLogo" and "balloonString"
++ *  elements); skins without them simply get no balloon. */
++class BalloonLogo : public Singleton<BalloonLogo>, public NoCopy
++{
++private:
++    BalloonPhysics m_physics;
++    uint64_t       m_last_time_ms;
++    bool           m_started;
++
++public:
++    BalloonLogo();
++
++    /** \param bg_dest where the background image was drawn on screen. */
++    void draw(irr::video::ITexture* logo, irr::video::ITexture* string_tex,
++              const irr::core::recti& bg_dest);
++};   // BalloonLogo
++
++}   // namespace GUIEngine
++
++#endif
+diff --git a/src/guiengine/balloon_physics.hpp b/src/guiengine/balloon_physics.hpp
+new file mode 100644
+index 0000000..d97fdc2
+--- /dev/null
++++ b/src/guiengine/balloon_physics.hpp
+@@ -0,0 +1,116 @@
++//  LBA Kart - tethered helium-balloon logo physics (no engine dependencies)
++//
++//  This program is free software; you can redistribute it and/or
++//  modify it under the terms of the GNU General Public License
++//  as published by the Free Software Foundation; either version 3
++//  of the License, or (at your option) any later version.
++
++#ifndef HEADER_BALLOON_PHYSICS_HPP
++#define HEADER_BALLOON_PHYSICS_HPP
++
++#include <cmath>
++#include <utility>
++#include <vector>
++
++namespace GUIEngine
++{
++/** The balloon pulls its string taut, so it behaves like a pendulum standing
++ *  on its anchor: buoyancy restores it, wind pushes it, air drag damps it.
++ *  The string bows slightly against its own motion and the wind (two soft
++ *  modes), and the logo leans with the end of the string with a small lag.
++ *  All lengths are in "design pixels" of the 1794x1115 background image;
++ *  times are seconds. Values were tuned with the HTML preview.
++ */
++struct BalloonPhysics
++{
++    // ---- tunables (the approved preview values)
++    float m_wind      = 1.60f;     // wind strength multiplier
++    float m_damping   = 1.15f;     // air damping, 1/s
++    float m_buoyancy  = 560.0f;    // string pull, px/s^2
++    float m_length    = 980.0f;    // string length from the off-screen anchor to the knot
++
++    // ---- state
++    double m_time = 12.0;
++    float  m_theta = 0, m_theta_v = 0;          // string angle from vertical
++    float  m_phi = 0, m_phi_v = 0;              // logo lean
++    float  m_b1 = 0, m_b1_v = 0, m_b2 = 0, m_b2_v = 0;   // string bow modes
++    double m_accum = 0;
++
++    static float gust(double t, float ph)
++    {
++        const float tau = 6.2831853f;
++        return 0.55f * std::sin(tau * (float)std::fmod(t, 9.1) / 9.1f + ph)
++             + 0.30f * std::sin(tau * (float)std::fmod(t, 14.3) / 14.3f + 1.3f + ph * 0.7f)
++             + 0.15f * std::sin(tau * (float)std::fmod(t, 5.3) / 5.3f + 2.1f + ph * 1.3f);
++    }
++
++    void step(float h)
++    {
++        m_time += h;
++        const float t = (float)m_time;
++        const float w = 32.0f * m_wind * gust(m_time, 0.0f)
++                      * (1.0f + 0.15f * std::sin(t * 0.37f));
++        const float acc = -(m_buoyancy / m_length) * std::sin(m_theta)
++                        - m_damping * m_theta_v
++                        + (w / m_length) * std::cos(m_theta);
++        m_theta_v += acc * h;
++        m_theta   += m_theta_v * h;
++
++        const float tip_speed = m_length * m_theta_v;           // lateral px/s
++        const float r  = m_wind * gust(m_time, 0.9f);
++        const float t1 = -0.16f * tip_speed + 6.0f * r;
++        const float t2 = -0.05f * tip_speed * std::cos(t * 0.8f)
++                       + 2.5f * m_wind * gust(m_time, 2.4f);
++        m_b1_v += (-30.0f * (m_b1 - t1) - 5.5f * m_b1_v) * h;  m_b1 += m_b1_v * h;
++        m_b2_v += (-90.0f * (m_b2 - t2) - 7.0f * m_b2_v) * h;  m_b2 += m_b2_v * h;
++
++        const float target = m_theta * 0.92f;
++        m_phi_v += (-16.0f * (m_phi - target) - 4.2f * m_phi_v) * h;
++        m_phi   += m_phi_v * h;
++    }
++
++    /** Advances by dt seconds using a fixed 1/120 s step. */
++    void advance(float dt)
++    {
++        if (dt > 0.05f) dt = 0.05f;
++        m_accum += dt;
++        const float h = 1.0f / 120.0f;
++        while (m_accum >= h) { step(h); m_accum -= h; }
++    }
++
++    /** Runs the simulation for a while so the first frame is already moving. */
++    void warmUp(float seconds = 20.0f)
++    {
++        for (int i = 0; i < (int)(seconds * 120); i++) step(1.0f / 120.0f);
++    }
++
++    typedef std::pair<float, float> Point;
++
++    /** Tip (knot) position and the string polyline, in design pixels.
++     *  \param anchor_x,anchor_y The off-screen point the string is tied to. */
++    Point tip(float anchor_x, float anchor_y) const
++    {
++        return Point(anchor_x + m_length * std::sin(m_theta),
++                     anchor_y - m_length * std::cos(m_theta));
++    }
++
++    std::vector<Point> stringPoints(float anchor_x, float anchor_y, int n = 40) const
++    {
++        std::vector<Point> pts;
++        const Point tp = tip(anchor_x, anchor_y);
++        const float nx = std::cos(m_theta), ny = std::sin(m_theta);   // chord normal
++        for (int i = 0; i <= n; i++)
++        {
++            const float f = (float)i / n;
++            const float o = m_b1 * std::sin(3.14159265f * f)
++                          + m_b2 * std::sin(6.2831853f * f);
++            pts.push_back(Point(anchor_x + (tp.first  - anchor_x) * f + nx * o,
++                                anchor_y + (tp.second - anchor_y) * f + ny * o));
++        }
++        return pts;
++    }
++};   // BalloonPhysics
++
++}   // namespace GUIEngine
++
++#endif
+diff --git a/src/guiengine/engine.cpp b/src/guiengine/engine.cpp
+index 5a6125a..c5a42ec 100644
+--- a/src/guiengine/engine.cpp
++++ b/src/guiengine/engine.cpp
+@@ -1469,6 +1469,25 @@ namespace GUIEngine
+ 
+         if (clearIcons) g_loading_icons.clear();
+ 
++        // Skins can ask for a minimal loading screen: a flat colour and a
++        // single centred "Loading..." text (LBA Kart). No clock, tips or icons.
++        if (Skin::hasColor("loading_background::neutral"))
++        {
++            core::dimension2d<u32> fs =
++                GUIEngine::getDriver()->getCurrentRenderTargetSize();
++            GL32_draw2DRectangle(Skin::getColor("loading_background::neutral"),
++                core::rect<s32>(0, 0, (s32)fs.Width, (s32)fs.Height));
++            irr_driver->getVideoDriver()->enableMaterial2D();
++            const float old_scale = g_title_font->getScale();
++            g_title_font->setScale(old_scale * 1.9f);
++            g_title_font->draw(_("Loading..."),
++                core::rect<s32>(0, 0, (s32)fs.Width, (s32)fs.Height),
++                SColor(255, 255, 255, 255), true /* center h */,
++                true /* center v */);
++            g_title_font->setScale(old_scale);
++            return;
++        }
++
+         g_skin->drawBgImage();
+         ITexture* loading =
+             irr_driver->getTexture(file_manager->getAsset(FileManager::GUI_ICON,
+diff --git a/src/guiengine/skin.cpp b/src/guiengine/skin.cpp
+index 0ebd46a..af03657 100644
+--- a/src/guiengine/skin.cpp
++++ b/src/guiengine/skin.cpp
+@@ -16,6 +16,7 @@
+ //  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ 
+ #include "guiengine/skin.hpp"
++#include "guiengine/balloon_logo.hpp"
+ 
+ #include <cassert>
+ #include <stdexcept>
+@@ -635,6 +636,43 @@ void Skin::chainLoad(std::string skin_id)
+     }
+ } // chainLoad
+ 
++// ----------------------------------------------------------------------------
++/** Draws the pulsing glow behind a focused icon. Stock skins keep the classic
++ *  flat halo under the icon. A skin that defines a "focusHaloCentered"
++ *  element gets a round glow centred on the icon itself (icons are expected
++ *  to sit in the lower part of their square widget area).
++ */
++static void drawIconFocusGlow(const core::recti& rect, float grow)
++{
++#ifndef SERVER_ONLY
++    const float scale = (float)std::min(
++        irr_driver->getActualScreenSize().Height / 1080.0f,
++        irr_driver->getActualScreenSize().Width / 1350.0f);
++
++    auto centered = SkinConfig::m_render_params.find("focusHaloCentered::neutral");
++    if (centered != SkinConfig::m_render_params.end() &&
++        centered->second.getImage() != NULL)
++    {
++        ITexture* tex = centered->second.getImage();
++        const int cx = rect.UpperLeftCorner.X + rect.getWidth() / 2;
++        const int cy = rect.UpperLeftCorner.Y + (int)(rect.getHeight() * 0.62f);
++        const int size = (int)(rect.getWidth() * 0.72f + grow * 1.6f * scale);
++        draw2DImage(tex, core::recti(cx - size, cy - size, cx + size, cy + size),
++                    core::recti(0, 0, tex->getSize().Width, tex->getSize().Height),
++                    /*clipping*/ 0, /*color*/ 0, /*alpha*/ true);
++        return;
++    }
++
++    ITexture* tex = SkinConfig::m_render_params["focusHalo::neutral"].getImage();
++    const int cx = rect.UpperLeftCorner.X + rect.getWidth() / 2;
++    const int cy = rect.LowerRightCorner.Y;
++    const int size = (int)((90.0f + grow) * scale);
++    draw2DImage(tex, core::recti(cx - size, cy - size / 2, cx + size, cy + size / 2),
++                core::recti(0, 0, tex->getSize().Width, tex->getSize().Height),
++                /*clipping*/ 0, /*color*/ 0, /*alpha*/ true);
++#endif
++}   // drawIconFocusGlow
++
+ // ----------------------------------------------------------------------------
+ void Skin::drawBgImage()
+ {
+@@ -725,6 +763,17 @@ void Skin::drawBgImage()
+                 /* no clipping */0, /*color*/ 0,
+                 /*alpha*/false);
+     irr_driver->getVideoDriver()->enableMaterial2D(false);
++
++    // Skins that define a balloon logo get it swaying over the background
++    // (the string is a separate texture so it can be drawn as a moving curve).
++    auto logo = SkinConfig::m_render_params.find("balloonLogo::neutral");
++    auto str  = SkinConfig::m_render_params.find("balloonString::neutral");
++    if (logo != SkinConfig::m_render_params.end() &&
++        str  != SkinConfig::m_render_params.end())
++    {
++        BalloonLogo::getInstance()->draw(logo->second.getImage(),
++                                         str->second.getImage(), dest);
++    }
+ #endif
+ }   // drawBgImage
+ 
+@@ -1327,6 +1376,12 @@ SColor Skin::getColor(const std::string &name)
+     return SkinConfig::m_colors[name];
+ }   // getColor
+ 
++// ----------------------------------------------------------------------------
++bool Skin::hasColor(const std::string &name)
++{
++    return SkinConfig::m_colors.find(name) != SkinConfig::m_colors.end();
++}   // hasColor
++
+ // ----------------------------------------------------------------------------
+ void Skin::drawRibbon(const core::recti &rect, Widget* widget,
+                       const bool pressed, bool focused)
+@@ -1665,31 +1720,7 @@ void Skin::drawRibbonChild(const core::recti &rect, Widget* widget,
+                 if (glow_effect > 6.2832f /* 2*PI */) glow_effect -= 6.2832f;
+                 float grow = 10.0f * sinf(glow_effect);
+ 
+-                const int glow_center_x = rect.UpperLeftCorner.X
+-                    + rect.getWidth() / 2;
+-                const int glow_center_y = rect.LowerRightCorner.Y;
+-
+-                ITexture* tex_ficonhighlight =
+-                    SkinConfig::m_render_params["focusHalo::neutral"]
+-                    .getImage();
+-                const int texture_w = tex_ficonhighlight->getSize().Width;
+-                const int texture_h = tex_ficonhighlight->getSize().Height;
+-
+-                core::recti source_area(0, 0, texture_w, texture_h);
+-
+-                float scale = (float)std::min(irr_driver->getActualScreenSize().Height / 1080.0f,
+-                                            irr_driver->getActualScreenSize().Width / 1350.0f);
+-                int size = (int)((90.0f + grow) * scale);
+-                const core::recti rect2(glow_center_x - size,
+-                                        glow_center_y - size / 2,
+-                                        glow_center_x + size,
+-                                        glow_center_y + size / 2);
+-
+-                draw2DImage(tex_ficonhighlight, rect2,
+-                    source_area,
+-                    /*clipping*/ 0,
+-                    /*color*/ 0,
+-                    /*alpha*/true);
++                drawIconFocusGlow(rect, grow);
+             }
+             // if we're not using glow, draw square focus instead
+             else
+@@ -2008,28 +2039,7 @@ void Skin::drawIconButton(const core::recti &rect, Widget* widget,
+         if (glow_effect > 6.2832f /* 2*PI */) glow_effect -= 6.2832f;
+         float grow = 10*sinf(glow_effect);
+ 
+-        const int glow_center_x = rect.UpperLeftCorner.X+rect.getWidth()/2;
+-        const int glow_center_y = rect.LowerRightCorner.Y;
+-
+-        ITexture* tex_ficonhighlight =
+-            SkinConfig::m_render_params["focusHalo::neutral"].getImage();
+-        const int texture_w = tex_ficonhighlight->getSize().Width;
+-        const int texture_h = tex_ficonhighlight->getSize().Height;
+-
+-        core::recti source_area = core::recti(0, 0, texture_w, texture_h);
+-
+-        float scale = (float)std::min(irr_driver->getActualScreenSize().Height / 1080.0f,
+-                                    irr_driver->getActualScreenSize().Width / 1350.0f);
+-        int size = (int)((90.0f + grow) * scale);
+-        const core::recti rect2(glow_center_x - size,
+-                                glow_center_y - size / 2,
+-                                glow_center_x + size,
+-                                glow_center_y + size / 2);
+-
+-        draw2DImage(tex_ficonhighlight, rect2,
+-                                            source_area,
+-                                            0 /* no clipping */, 0,
+-                                            true /* alpha */);
++        drawIconFocusGlow(rect, grow);
+     }
+ 
+     core::recti sized_rect = rect;
+diff --git a/src/guiengine/skin.hpp b/src/guiengine/skin.hpp
+index 412e65e..8345a74 100644
+--- a/src/guiengine/skin.hpp
++++ b/src/guiengine/skin.hpp
+@@ -350,6 +350,8 @@ namespace GUIEngine
+         void chainLoad(std::string skin_id);
+         void resetBackgroundImage() { m_bg_image = NULL; }
+         static video::SColor getColor(const std::string &name);
++        /** True if the active skin (or its base) defines this colour. */
++        static bool hasColor(const std::string &name);
+         void renderSections(PtrVector<Widget>* within_vector=NULL);
+         void drawBgImage();
+         void drawBGFadeColor();
+diff --git a/src/guiengine/widgets/icon_button_widget.cpp b/src/guiengine/widgets/icon_button_widget.cpp
+index 1d32586..d6190ae 100644
+--- a/src/guiengine/widgets/icon_button_widget.cpp
++++ b/src/guiengine/widgets/icon_button_widget.cpp
+@@ -22,6 +22,7 @@
+ #include "graphics/stk_tex_manager.hpp"
+ #include "guiengine/engine.hpp"
+ #include "guiengine/scalable_font.hpp"
++#include "guiengine/skin.hpp"
+ #include "io/file_manager.hpp"
+ #include "utils/log.hpp"
+ #include "utils/string_utils.hpp"
+@@ -157,6 +158,11 @@ void IconButtonWidget::add()
+         setLabelFont();
+ 
+         m_label->setTextRestrainedInside(false);
++
++        // A skin can give icon labels their own colour (e.g. white text over
++        // a busy background), independent of the button text colour.
++        if (Skin::hasColor("menu_icon_label::neutral"))
++            m_label->setOverrideColor(Skin::getColor("menu_icon_label::neutral"));
+     }
+ 
+     // ---- IDs
+diff --git a/src/states_screens/main_menu_screen.cpp b/src/states_screens/main_menu_screen.cpp
+index d660dc7..4859677 100644
+--- a/src/states_screens/main_menu_screen.cpp
++++ b/src/states_screens/main_menu_screen.cpp
+@@ -15,69 +15,24 @@
+ //  along with this program; if not, write to the Free Software
+ //  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ 
+-#define DEBUG_MENU_ITEM 0
+ 
+ #include "states_screens/main_menu_screen.hpp"
+ 
+-#include "addons/news_manager.hpp"
+-#include "challenges/story_mode_timer.hpp"
+-#include "challenges/unlock_manager.hpp"
+-#include "config/player_manager.hpp"
+-#include "config/user_config.hpp"
+-#include "graphics/irr_driver.hpp"
+-#include "guiengine/dialog_queue.hpp"
+-#include "guiengine/scalable_font.hpp"
+-#include "guiengine/widgets/button_widget.hpp"
+-#include "guiengine/widgets/label_widget.hpp"
+-#include "guiengine/widgets/list_widget.hpp"
++#include "guiengine/widget.hpp"
+ #include "guiengine/widgets/ribbon_widget.hpp"
+ #include "input/device_manager.hpp"
+ #include "input/input_manager.hpp"
+-#include "input/keyboard_device.hpp"
+-#include "io/file_manager.hpp"
+-#include "karts/kart_properties_manager.hpp"
+ #include "main_loop.hpp"
+-#include "modes/cutscene_world.hpp"
+ #include "modes/demo_world.hpp"
+-#include "modes/overworld.hpp"
+-#include "modes/tutorial_utils.hpp"
+ #include "network/network_config.hpp"
+-#include "online/request_manager.hpp"
+-#include "states_screens/addons_screen.hpp"
+-#include "states_screens/credits.hpp"
+-#include "states_screens/cutscene_general.hpp"
+-#include "states_screens/grand_prix_editor_screen.hpp"
+-#include "states_screens/help/help_screen_1.hpp"
+-#include "states_screens/high_score_selection.hpp"
++#include "states_screens/dialogs/message_dialog.hpp"
+ #include "states_screens/offline_kart_selection.hpp"
+-#include "states_screens/online/online_profile_achievements.hpp"
+-#include "states_screens/online/online_profile_servers.hpp"
+-#include "states_screens/online/online_screen.hpp"
+ #include "states_screens/options/options_screen_general.hpp"
+ #include "states_screens/state_manager.hpp"
+-#include "states_screens/options/user_screen.hpp"
+-#if DEBUG_MENU_ITEM
+-#include "states_screens/feature_unlocked.hpp"
+-#include "states_screens/grand_prix_lose.hpp"
+-#include "states_screens/grand_prix_win.hpp"
+-#endif
+-#include "states_screens/dialogs/message_dialog.hpp"
+-#include "tracks/track_manager.hpp"
+-#include "tracks/track.hpp"
+ #include "utils/string_utils.hpp"
+ #include "utils/translation.hpp"
+-#include "main_loop.hpp"
+-
+-#include <string>
+-
+-#include <IrrlichtDevice.h>
+-
+-#ifdef ANDROID
+-#include <SDL_system.h>
+-#endif
+ 
+ using namespace GUIEngine;
+-using namespace Online;
+ 
+ // ----------------------------------------------------------------------------
+ 
+@@ -89,60 +44,14 @@ MainMenuScreen::MainMenuScreen() : Screen("main_menu.stkgui")
+ 
+ void MainMenuScreen::loadedFromFile()
+ {
+-    LabelWidget* w = getWidget<LabelWidget>("info_addons");
+-    w->setScrollSpeed(0.5f);
+-    
+-    RibbonWidget* rw_top = getWidget<RibbonWidget>("menu_toprow");
+-    assert(rw_top != NULL);
+-    
+-    if (track_manager->getTrack("overworld") == NULL ||
+-        track_manager->getTrack("introcutscene") == NULL ||
+-        track_manager->getTrack("introcutscene2") == NULL)
+-    {
+-        rw_top->removeChildNamed("story");
+-    }
+-
+-#if DEBUG_MENU_ITEM != 1
+-    RibbonWidget* rw = getWidget<RibbonWidget>("menu_bottomrow");
+-    rw->removeChildNamed("test_gpwin");
+-    rw->removeChildNamed("test_gplose");
+-    rw->removeChildNamed("test_unlocked");
+-    rw->removeChildNamed("test_unlocked2");
+-    rw->removeChildNamed("test_intro");
+-    rw->removeChildNamed("test_outro");
+-#endif
+ }   // loadedFromFile
+ 
+ // ----------------------------------------------------------------------------
+ 
+-void MainMenuScreen::beforeAddingWidget()
+-{
+-#ifdef IOS_STK
+-    // iOS app doesn't like quit button in UI
+-    Widget* w = getWidget("quit");
+-    if (w)
+-        w->setVisible(false);
+-#endif
+-
+-#ifdef ANDROID
+-    if (SDL_IsAndroidTV())
+-    {
+-        Widget* tutorial = getWidget("startTutorial");
+-        if (tutorial)
+-            tutorial->setVisible(false);
+-    }
+-#endif
+-}
+-
+-// ----------------------------------------------------------------------------
+-//
+ void MainMenuScreen::init()
+ {
+     Screen::init();
+ 
+-    m_user_id = getWidget<ButtonWidget>("user-id");
+-    assert(m_user_id);
+-
+     // reset in case we're coming back from a race
+     NetworkConfig::get()->cleanNetworkPlayers();
+     StateManager::get()->resetActivePlayers();
+@@ -150,391 +59,35 @@ void MainMenuScreen::init()
+     input_manager->getDeviceManager()->setSinglePlayer( NULL );
+     input_manager->setMasterPlayerOnly(false);
+ 
+-    // Avoid incorrect behaviour in certain race circumstances:
+-    // If a multi-player game is played with two keyboards, the 2nd
+-    // player selects his kart last, and only the keyboard is used
+-    // to select all other settings - then if the next time the kart
+-    // selection screen comes up, the default device will still be
+-    // the 2nd player. So if the first player presses 'select', it
+-    // will instead add a second player (so basically the key
+-    // binding for the second player become the default, so pressing
+-    // select will add a new player). See bug 3090931
+-    // To avoid this, we will clean the last used device, making
+-    // the key bindings for the first player the default again.
++    // Avoid incorrect behaviour in certain race circumstances: if a
++    // multi-player game is played with two keyboards, the 2nd player may
++    // otherwise remain the default device. Clearing the last used device
++    // makes the first player's key bindings the default again.
+     input_manager->getDeviceManager()->clearLatestUsedDevice();
+ 
+-#ifndef SERVER_ONLY
+-    if (addons_manager && addons_manager->isLoading())
+-    {
+-        IconButtonWidget* w = getWidget<IconButtonWidget>("addons");
+-        w->setActive(false);
+-        w->resetAllBadges();
+-        w->setBadge(LOADING_BADGE);
+-    }
+-
+-    // Initialize news iteration, show dialog when there's important news
+-    NewsManager::get()->resetNewsPtr(NewsManager::NTYPE_MAINMENU);
+-
+-    core::stringw important_message = L"";
+-    int news_len = NewsManager::get()->getNewsCount(NewsManager::NTYPE_MAINMENU);
+-    int chosen_id = -1;
+-
+-    // Iterate through every news
+-    // Find the unread important message with smallest id
+-    while (news_len--)
+-    {
+-        int id = NewsManager::get()->getNextNewsID(NewsManager::NTYPE_MAINMENU);
+-
+-        if (NewsManager::get()->isCurrentNewsImportant(NewsManager::NTYPE_MAINMENU)
+-            && (id < chosen_id || chosen_id == -1)
+-            && id > UserConfigParams::m_last_important_message_id)
+-        {
+-            chosen_id = id;
+-            important_message =
+-                NewsManager::get()->getCurrentNewsMessage(NewsManager::NTYPE_MAINMENU);
+-        }
+-    }
+-    if (chosen_id != -1)
+-    {
+-        UserConfigParams::m_last_important_message_id = chosen_id;
+-        new MessageDialog(important_message,
+-                        MessageDialog::MESSAGE_DIALOG_OK,
+-                        NULL, true);
+-    }   // if important_message
+-
+-    // Back to the first news
+-    NewsManager::get()->getNextNewsID(NewsManager::NTYPE_MAINMENU);
+-
+-    // Check if there's new news
+-
+-    IconButtonWidget* online_icon = getWidget<IconButtonWidget>("online");
+-    if (online_icon != NULL)
++    RibbonWidget* main_ribbon = getWidget<RibbonWidget>("menu_main");
++    if (main_ribbon != NULL)
+     {
+-        NewsManager::get()->resetNewsPtr(NewsManager::NTYPE_LIST);
+-        online_icon->resetAllBadges();
+-
+-        int news_list_len = NewsManager::get()->getNewsCount(NewsManager::NTYPE_LIST);
+-
+-        while (news_list_len--)
+-        {
+-            int id = NewsManager::get()->getNextNewsID(NewsManager::NTYPE_LIST);
+-
+-            if (UserConfigParams::m_news_list_shown_id < id)
+-            {
+-                online_icon->setBadge(REDDOT_BADGE);
+-            }
+-        }
+-        
+-        // Back to the first news
+-        NewsManager::get()->getNextNewsID(NewsManager::NTYPE_LIST);
++        main_ribbon->select("new", PLAYER_ID_GAME_MASTER);
++        main_ribbon->setFocusForPlayer(PLAYER_ID_GAME_MASTER);
+     }
+ 
+-    m_news_text = L"";
+-    LabelWidget* w = getWidget<LabelWidget>("info_addons");
+-    w->setText(m_news_text, true);
+-    w->update(0.01f);
+-#endif
+-
+-    RibbonWidget* r = getWidget<RibbonWidget>("menu_bottomrow");
+-    // FIXME: why do I need to do this manually
+-    ((IconButtonWidget*)r->getChildren().get(0))->unfocused(PLAYER_ID_GAME_MASTER, NULL);
+-    ((IconButtonWidget*)r->getChildren().get(1))->unfocused(PLAYER_ID_GAME_MASTER, NULL);
+-    ((IconButtonWidget*)r->getChildren().get(2))->unfocused(PLAYER_ID_GAME_MASTER, NULL);
+-
+-    r = getWidget<RibbonWidget>("menu_toprow");
+-    r->setFocusForPlayer(PLAYER_ID_GAME_MASTER);
+     DemoWorld::resetIdleTime();
+-
+-#ifdef IOS_STK
+-    // iOS app doesn't like quit button in UI
+-    Widget* quit = getWidget("quit");
+-    if (quit)
+-        quit->setVisible(false);
+-#endif
+ }   // init
+ 
+ // ----------------------------------------------------------------------------
+ 
+-void MainMenuScreen::onUpdate(float delta)
+-{
+-#ifndef SERVER_ONLY
+-    NewsManager::get()->joinDownloadThreadIfExit();
+-
+-    IconButtonWidget* addons_icon = getWidget<IconButtonWidget>("addons");
+-    if (addons_icon != NULL)
+-    {
+-        if (addons_manager->wasError())
+-        {
+-            addons_icon->setActive(true);
+-            addons_icon->resetAllBadges();
+-            addons_icon->setBadge(BAD_BADGE);
+-        }
+-        else if (addons_manager->isLoading() && UserConfigParams::m_internet_status
+-            == Online::RequestManager::IPERM_ALLOWED)
+-        {
+-            // Addons manager is still initialising/downloading.
+-            addons_icon->setActive(false);
+-            addons_icon->resetAllBadges();
+-            addons_icon->setBadge(LOADING_BADGE);
+-        }
+-        else
+-        {
+-            addons_icon->setActive(true);
+-            addons_icon->resetAllBadges();
+-            if (addons_manager->hasNewAddons())
+-                addons_icon->setBadge(DOWN_BADGE);
+-        }
+-        // maybe add a new badge when not allowed to access the net
+-    }
+-
+-    LabelWidget* w = getWidget<LabelWidget>("info_addons");
+-    
+-    if (w->getText().empty() || w->scrolledOff())
+-    {
+-        // Show important messages seperately
+-        // Concatrate adjacent unimportant messages together
+-        m_news_text = L"";
+-        
+-        int news_count = NewsManager::get()->getNewsCount(NewsManager::NTYPE_MAINMENU);
+-
+-        while (news_count--)
+-        {
+-            bool important = NewsManager::get()->isCurrentNewsImportant(NewsManager::NTYPE_MAINMENU);
+-            if (!m_news_text.empty())
+-            {
+-                m_news_text += "  +++  ";
+-            }
+-            m_news_text += NewsManager::get()->getCurrentNewsMessage(NewsManager::NTYPE_MAINMENU);
+-
+-            NewsManager::get()->getNextNewsID(NewsManager::NTYPE_MAINMENU);
+-
+-            if (important || NewsManager::get()->isCurrentNewsImportant(NewsManager::NTYPE_MAINMENU))
+-            {
+-                break;
+-            }
+-        }
+-
+-        w->setText(m_news_text, true);
+-    }
+-    w->update(delta);
+-
+-    PlayerProfile *player = PlayerManager::getCurrentPlayer();
+-    if (!player)
+-        return;
+-    if(PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_GUEST  ||
+-       PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_SIGNED_IN)
+-    {
+-        m_user_id->setText(player->getLastOnlineName() + "@stk");
+-    }
+-    else if (PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_SIGNED_OUT)
+-    {
+-        m_user_id->setText(player->getName());
+-    }
+-    else
+-    {
+-        // now must be either logging in or logging out
+-        m_user_id->setText(player->getName());
+-    }
+-
+-    // Ask if user want to play tutorial when profile is newly created
+-    if (player->getUseFrequency() != 0)
+-        return;
+-
+-#ifdef ANDROID
+-    // Don't show tutorial dialog on Android TV
+-    if (SDL_IsAndroidTV())
+-        return;
+-#endif
+-
+-    player->incrementUseFrequency();
+-    class PlayTutorial :
+-          public MessageDialog::IConfirmDialogListener
+-    {
+-    public:
+-        virtual void onConfirm()
+-        {
+-            GUIEngine::ModalDialog::dismiss();
+-            TutorialUtils::startTutorial();
+-        }   // onConfirm
+-    };   // PlayTutorial
+-
+-    MessageDialog* dialog =
+-    new MessageDialog(_("Would you like to play the tutorial of the game?"),
+-        MessageDialog::MESSAGE_DIALOG_YESNO, new PlayTutorial(),
+-        true/*delete_listener*/, true/*from_queue*/);
+-    GUIEngine::DialogQueue::get()->pushDialog(dialog,
+-        false/*closes_any_dialog*/);
+-#endif
+-}   // onUpdate
+-
+-// ----------------------------------------------------------------------------
+-
+ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
+                                    const int playerID)
+ {
+ #ifndef SERVER_ONLY
+-    if(name=="user-id")
+-    {
+-        UserScreen::getInstance()->push();
+-        return;
+-    }
+-
+-    // most interesting stuff is in the ribbons, so start there
++    // Each entry is an icon with a caption, living in a ribbon; the event comes
++    // from the ribbon and tells us which item (icon or caption) was activated.
+     RibbonWidget* ribbon = dynamic_cast<RibbonWidget*>(widget);
+-
+-    if (ribbon == NULL) return; // what's that event??
+-
+-    // ---- A ribbon icon was clicked
+-    std::string selection =
+-        ribbon->getSelectionIDString(PLAYER_ID_GAME_MASTER);
+-
+-    /*
+-    if (selection == "story")
+-    {
+-        StateManager::get()->enterGameState();
+-        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-        RaceManager::get()->setNumKarts( 0 );
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->startSingleRace("endcutscene", 999, false);
+-
+-        std::vector<std::string> parts;
+-        parts.push_back("introcutscene");
+-        parts.push_back("introcutscene2");
+-        ((CutsceneWorld*)World::getWorld())->setParts(parts);
+-        //RaceManager::get()->startSingleRace("introcutscene2", 999, false);
++    if (ribbon == NULL)
+         return;
+-    }
+-    */
+-
+-#if DEBUG_MENU_ITEM
+-    if (selection == "test_gpwin")
+-    {
+-        StoryModeStatus* sms = PlayerManager::getCurrentPlayer()->getStoryModeStatus();
+-        sms->unlockFeature(const_cast<ChallengeStatus*>(sms->getChallengeStatus("gp1")),
+-            RaceManager::DIFFICULTY_HARD);
++    const std::string selection = ribbon->getSelectionIDString(PLAYER_ID_GAME_MASTER);
+ 
+-        StateManager::get()->enterGameState();
+-        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-        RaceManager::get()->setNumKarts(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->startSingleRace("gpwin", 999, false);
+-        GrandPrixWin* scene = GrandPrixWin::getInstance();
+-        scene->push();
+-        const std::pair<std::string, float> winners[] =
+-            {
+-                { "kiki", 0.6f },
+-                { "nolok", 1.0f },
+-                { "pidgin", 0.0f },
+-            };
+-        scene->setKarts(winners);
+-    }
+-    else if (selection == "test_gplose")
+-    {
+-        StateManager::get()->enterGameState();
+-        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-        RaceManager::get()->setNumKarts(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->startSingleRace("gplose", 999, false);
+-        GrandPrixLose* scene = GrandPrixLose::getInstance();
+-        scene->push();
+-        std::vector<std::pair<std::string, float> > losers;
+-        losers.emplace_back("nolok", 1.0f);
+-        losers.emplace_back("kiki", 0.6f);
+-        //losers.push_back("wilber");
+-        //losers.push_back("tux");
+-        scene->setKarts(losers);
+-    }
+-    else if (selection == "test_unlocked" || selection == "test_unlocked2")
+-    {
+-        StoryModeStatus* sms = PlayerManager::getCurrentPlayer()->getStoryModeStatus();
+-        sms->unlockFeature(const_cast<ChallengeStatus*>(sms->getChallengeStatus("gp1")),
+-            RaceManager::DIFFICULTY_HARD);
+-
+-        StateManager::get()->enterGameState();
+-        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-        RaceManager::get()->setNumKarts(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->startSingleRace("featunlocked", 999, false);
+-
+-        FeatureUnlockedCutScene* scene =
+-            FeatureUnlockedCutScene::getInstance();
+-
+-        std::vector<std::string> parts;
+-        parts.push_back("featunlocked");
+-        ((CutsceneWorld*)World::getWorld())->setParts(parts);
+-
+-        scene->addTrophy(RaceManager::DIFFICULTY_EASY, false);
+-
+-        if (selection == "test_unlocked")
+-        {
+-            scene->addUnlockedKart(kart_properties_manager->getKart("tux"));
+-            scene->addUnlockedTrack(track_manager->getTrack("lighthouse"));
+-            scene->push();
+-        }
+-        else if (selection == "test_unlocked2")
+-        {
+-            std::vector<video::ITexture*> textures;
+-            textures.push_back(irr_driver->getTexture(
+-                track_manager->getTrack("lighthouse")
+-                             ->getScreenshotFile().c_str()));
+-            textures.push_back(irr_driver->getTexture(
+-                track_manager->getTrack("snowtuxpeak")
+-                             ->getScreenshotFile().c_str()));
+-            textures.push_back(irr_driver->getTexture(
+-                track_manager->getTrack("sandtrack")
+-                             ->getScreenshotFile().c_str()));
+-            textures.push_back(irr_driver->getTexture(
+-                track_manager->getTrack("snowmountain")
+-                             ->getScreenshotFile().c_str()));
+-
+-            scene->addUnlockedPictures(textures, 4.0, 3.0, L"You unlocked <actual text would go here...>");
+-
+-            scene->push();
+-        }
+-    }
+-    else if (selection == "test_intro")
+-    {
+-        CutsceneWorld::setUseDuration(true);
+-        StateManager::get()->enterGameState();
+-        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-        RaceManager::get()->setNumKarts(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->startSingleRace("introcutscene", 999, false);
+-
+-        std::vector<std::string> parts;
+-        parts.push_back("introcutscene");
+-        parts.push_back("introcutscene2");
+-        ((CutsceneWorld*)World::getWorld())->setParts(parts);
+-        //RaceManager::get()->startSingleRace("introcutscene2", 999, false);
+-        
+-        CutSceneGeneral* scene = CutSceneGeneral::getInstance();
+-        scene->push();
+-        return;
+-    }
+-    else if (selection == "test_outro")
+-    {
+-        CutsceneWorld::setUseDuration(true);
+-        StateManager::get()->enterGameState();
+-        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-        RaceManager::get()->setNumKarts(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->setNumPlayers(0);
+-        RaceManager::get()->startSingleRace("endcutscene", 999, false);
+-
+-        std::vector<std::string> parts;
+-        parts.push_back("endcutscene");
+-        ((CutsceneWorld*)World::getWorld())->setParts(parts);
+-        
+-        CutSceneGeneral* scene = CutSceneGeneral::getInstance();
+-        scene->push();
+-    }
+-    else
+-#endif
+     if (selection == "new")
+     {
+         NetworkConfig::get()->unsetNetworking();
+@@ -558,150 +111,12 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
+     else if (selection == "quit")
+     {
+         StateManager::get()->popMenu();
+-        return;
+-    }
+-    else if (selection == "about")
+-    {
+-        CreditsScreen::getInstance()->push();
+-    }
+-    else if (selection == "help")
+-    {
+-        HelpScreen1::getInstance()->push();
+-    }
+-    else if (selection == "startTutorial")
+-    {
+-        TutorialUtils::startTutorial();
+-    }
+-    else if (selection == "story")
+-    {
+-        NetworkConfig::get()->unsetNetworking();
+-        PlayerProfile *player = PlayerManager::getCurrentPlayer();
+-
+-        // Start the story mode (and speedrun) timer
+-        story_mode_timer->startTimer();
+-
+-        if (player->isFirstTime())
+-        {
+-            CutsceneWorld::setUseDuration(true);
+-            StateManager::get()->enterGameState();
+-            RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+-            RaceManager::get()->setNumKarts( 0 );
+-            RaceManager::get()->setNumPlayers(0);
+-            RaceManager::get()->startSingleRace("introcutscene", 999, false);
+-
+-            std::vector<std::string> parts;
+-            parts.push_back("introcutscene");
+-            parts.push_back("introcutscene2");
+-            ((CutsceneWorld*)World::getWorld())->setParts(parts);
+-            //RaceManager::get()->startSingleRace("introcutscene2", 999, false);
+-            
+-            CutSceneGeneral* scene = CutSceneGeneral::getInstance();
+-            scene->push();
+-            return;
+-        }
+-        else
+-        {
+-            // Unpause the story mode timer when entering back the story mode
+-            story_mode_timer->unpauseTimer(/* exit loading pause */ false);
+-
+-            const std::string default_kart = UserConfigParams::m_default_kart;
+-            if (player->isLocked(default_kart))
+-            {
+-                KartSelectionScreen *next = OfflineKartSelectionScreen::getInstance();
+-                next->setGoToOverworldNext();
+-                next->setMultiplayer(false);
+-                next->push();
+-                return;
+-            }
+-            OverWorld::enterOverWorld();
+-        }
+-    }
+-    else if (selection == "online")
+-    {
+-        if(UserConfigParams::m_internet_status!=RequestManager::IPERM_ALLOWED)
+-        {
+-            new MessageDialog(_("You can not play online without internet access. "
+-                                "If you want to play online, go in the options menu, "
+-                                "and check \"Connect to the Internet\"."));
+-            return;
+-        }
+-        OnlineScreen::getInstance()->push();
+-    }
+-    else if (selection == "addons")
+-    {
+-        // Don't go to addons if there is no internet, unless some addons are
+-        // already installed (so that you can delete addons without being online).
+-        if(UserConfigParams::m_internet_status!=RequestManager::IPERM_ALLOWED)
+-        {
+-            if (!addons_manager->anyAddonsInstalled())
+-            {
+-                new MessageDialog(_("You can not download addons without internet access. "
+-                                    "If you want to download addons, go in the options menu, "
+-                                    "and check \"Connect to the Internet\"."));
+-                return;
+-            }
+-            else
+-            {
+-                AddonsScreen::getInstance()->push();
+-                new MessageDialog(_("You can not download addons without internet access. "
+-                                    "If you want to download addons, go in the options menu, "
+-                                    "and check \"Connect to the Internet\".\n\n"
+-                                    "You can however delete already downloaded addons."));
+-                return;
+-            }
+-        }
+-        AddonsScreen::getInstance()->push();
+-    }
+-    else if (selection == "gpEditor")
+-    {
+-        GrandPrixEditorScreen::getInstance()->push();
+-    }
+-    else if (selection == "achievements")
+-    {
+-        OnlineProfileAchievements::getInstance()->push();
+-    }
+-    else if (selection == "highscores")
+-    {
+-        HighScoreSelection::getInstance()->push();
+     }
+ #endif
+ }   // eventCallback
+ 
+ // ----------------------------------------------------------------------------
+ 
+-void MainMenuScreen::tearDown()
+-{
+-}   // tearDown
+-
+-// ----------------------------------------------------------------------------
+-
+-void MainMenuScreen::onDisabledItemClicked(const std::string& item)
+-{
+-#ifndef SERVER_ONLY
+-    if (item == "addons")
+-    {
+-        if (UserConfigParams::m_internet_status != RequestManager::IPERM_ALLOWED)
+-        {
+-            new MessageDialog( _("The add-ons module is currently disabled in "
+-                                 "the Options screen") );
+-        }
+-        else if (addons_manager->wasError())
+-        {
+-            new MessageDialog( _("Sorry, an error occurred while contacting "
+-                                 "the add-ons website. Make sure you are "
+-                                 "connected to the Internet and that "
+-                                 "SuperTuxKart is not blocked by a firewall"));
+-        }
+-        else if (addons_manager->isLoading())
+-        {
+-            new MessageDialog( _("Please wait while the add-ons are loading"));
+-        }
+-    }
+-#endif
+-}   // onDisabledItemClicked
+-
+-// ----------------------------------------------------------------------------
+-
+ bool MainMenuScreen::onEscapePressed()
+ {
+     class ConfirmClose :
+@@ -715,7 +130,7 @@ bool MainMenuScreen::onEscapePressed()
+         }   // onConfirm
+     };   // ConfirmClose
+ 
+-    new MessageDialog(_("Are you sure you want to quit STK?"),
++    new MessageDialog(_("Are you sure you want to quit?"),
+         MessageDialog::MESSAGE_DIALOG_YESNO, new ConfirmClose(),
+         true/*delete_listener*/);
+     return false;
+diff --git a/src/states_screens/main_menu_screen.hpp b/src/states_screens/main_menu_screen.hpp
+index 6b1bd86..81e7ea0 100644
+--- a/src/states_screens/main_menu_screen.hpp
++++ b/src/states_screens/main_menu_screen.hpp
+@@ -1,3 +1,4 @@
++//
+ //  SuperTuxKart - a fun racing game with go-kart
+ //  Copyright (C) 2009-2015 Marianne Gagnon
+ //
+@@ -20,12 +21,9 @@
+ 
+ #include "guiengine/screen.hpp"
+ 
+-namespace GUIEngine { class Widget;       class ListWidget;
+-                      class ButtonWidget; class IconButtonWidget;
+-                      class STKModifiedSpriteBank; }
+-
+ /**
+-  * \brief Handles the main menu
++  * \brief LBA Kart main menu: Singleplayer, Splitscreen Multiplayer, Options, Quit.
++  *        (Story mode, online, add-ons, news and the debug buttons were removed.)
+   * \ingroup states_screens
+   */
+ class MainMenuScreen : public GUIEngine::Screen, public GUIEngine::ScreenSingleton<MainMenuScreen>
+@@ -33,36 +31,15 @@ class MainMenuScreen : public GUIEngine::Screen, public GUIEngine::ScreenSinglet
+ private:
+     friend class GUIEngine::ScreenSingleton<MainMenuScreen>;
+ 
+-    /** Keep the widget to to the user name. */
+-    GUIEngine::ButtonWidget *m_user_id;
+-
+-    core::stringw m_news_text;
+-
+     MainMenuScreen();
+ public:
+-    virtual void onUpdate(float delta) OVERRIDE;
+-
+-    /** \brief implement callback from parent class GUIEngine::Screen */
+     virtual void loadedFromFile() OVERRIDE;
+-    
+-    /** \brief implement callback from parent class GUIEngine::Screen */
+-    virtual void beforeAddingWidget() OVERRIDE;
+ 
+-    /** \brief implement callback from parent class GUIEngine::Screen */
+     virtual void eventCallback(GUIEngine::Widget* widget, const std::string& name,
+                                const int playerID) OVERRIDE;
+ 
+-    /** \brief implement callback from parent class GUIEngine::Screen */
+     virtual void init() OVERRIDE;
+ 
+-    /** \brief implement callback from parent class GUIEngine::Screen */
+-    virtual void tearDown() OVERRIDE;
+-
+-    /** \brief implement callback from parent class GUIEngine::Screen */
+-    virtual void onDisabledItemClicked(const std::string& item) OVERRIDE;
+-
+-    /** \brief implement optional callback from parent
+-     *  class GUIEngine::Screen */
+     virtual bool onEscapePressed() OVERRIDE;
+ };
+ 
